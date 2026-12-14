@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rag Application By Vikash</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">D</div>
+      <div>
+        <div class="brand-name">Rag Application By Vikash</div>
+        <div class="brand-sub" id="modelInfo">Loading…</div>
+      </div>
+    </div>
+
+    <div class="dropzone" id="dropzone">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <div class="dz-title">Drop PDFs here</div>
+      <div class="dz-sub">or click to browse</div>
+      <input type="file" id="fileInput" accept="application/pdf" multiple hidden>
+    </div>
+    <div class="progress" id="progress" hidden><div class="bar"></div><span id="progressText">Indexing…</span></div>
+
+    <div class="section-title">Documents <span class="count" id="docCount">0</span></div>
+    <div class="doc-list" id="docList"></div>
+
+    <div class="section-title">Settings</div>
+    <div class="settings">
+      <label class="field">
+        <span>Search scope</span>
+        <select id="scope"><option value="">All documents</option></select>
+      </label>
+      <label class="field">
+        <span>Context chunks <b id="topkVal">5</b></span>
+        <input type="range" id="topk" min="2" max="10" value="5">
+      </label>
+      <label class="switch">
+        <input type="checkbox" id="multi" checked>
+        <span class="slider"></span>
+        <span>Multi-query expansion</span>
+      </label>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="btn ghost" id="themeBtn">🌙 Dark mode</button>
+      <button class="btn ghost" id="clearBtn">Clear chat</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu" id="menuBtn" aria-label="Menu">☰</button>
+      <div class="top-title">Ask your documents</div>
+      <div class="pill" id="statusPill"><span class="dot"></span><span id="statusText">Ready</span></div>
+    </header>
+
+    <section class="chat" id="chat">
+      <div class="empty" id="empty">
+        <div class="empty-icon">📚</div>
+        <h1>Chat with your PDFs</h1>
+        <p>Upload documents, then ask questions. Answers are grounded in your files with page-level citations.</p>
+        <div class="suggestions">
+          <button class="chip-btn">Summarize the key points</button>
+          <button class="chip-btn">What are the main conclusions?</button>
+          <button class="chip-btn">List important terms and definitions</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="composer">
+      <div class="composer-box">
+        <textarea id="input" rows="1" placeholder="Ask a question about your documents…"></textarea>
+        <button class="send" id="sendBtn" aria-label="Send">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <div class="hint">Enter to send · Shift+Enter for new line · Answers may contain errors — verify with the cited pages.</div>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
